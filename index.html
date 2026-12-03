@@ -387,6 +387,19 @@ button{font-family:inherit;color:inherit}
   </g>
 </g>
 
+<!-- 3c. Papel sobre la mesa (pregunta de revisión) -->
+<g id="deskPaper" pointer-events="none">
+  <g transform="matrix(0.7143 -0.0571 -0.0667 0.64 250 474)">
+    <rect x="4" y="7" width="210" height="150" rx="2" fill="#000" opacity=".28" filter="url(#blur4)"/>
+    <rect x="0" y="0" width="210" height="150" rx="2" fill="#fdfcf6"/>
+    <rect x="22" y="18" width="110" height="9" rx="3" fill="#4a5bff"/>
+    <rect x="22" y="33" width="70" height="6" rx="3" fill="#8f9ad6"/>
+    <rect x="22" y="52" width="166" height="5" rx="2.5" fill="#c9cfdf"/><rect x="22" y="67" width="120" height="5" rx="2.5" fill="#c9cfdf"/><rect x="22" y="82" width="166" height="5" rx="2.5" fill="#c9cfdf"/><rect x="22" y="97" width="120" height="5" rx="2.5" fill="#c9cfdf"/><rect x="22" y="112" width="166" height="5" rx="2.5" fill="#c9cfdf"/><rect x="22" y="127" width="120" height="5" rx="2.5" fill="#c9cfdf"/>
+    <circle cx="186" cy="24" r="9" fill="none" stroke="#d2553f" stroke-width="3"/>
+    <path d="M182,24 l3,3 l6,-7" fill="none" stroke="#d2553f" stroke-width="3" stroke-linecap="round"/>
+  </g>
+</g>
+
 <!-- 4. Cajones -->
 <g id="drawersR"></g>
 <g id="drawersL"></g>
@@ -545,6 +558,7 @@ hotspot('phones', 'Auriculares: poner música', rr(326, 276, 128, 176, 12));
 hotspot('figure', 'Figurita: saludar', rr(186, 341, 93, 99, 10));
 hotspot('keys', 'Teclado: buscar', rr(489, 456, 332, 88, 6));
 hotspot('board', 'Pizarra: Investigación educativa I', 'M6,156 L96,48 L133,218 L43,326 Z');
+hotspot('paper', 'Pregunta de revisión sistemática', 'M250,474 L400,462 L394,558 L244,570 Z');
 hotspot('mouse', 'Mouse: hacer clic', rr(956, 494, 66, 74, 28));
 
 /* ---------- Estrellas de la ventana (noche) ---------- */
@@ -847,9 +861,11 @@ var LINKS = {
   coinc: 'https://docs.google.com/document/d/1d0FSetWSh93eJXP5clV75mhl4zsnMYSNkP04jeGI2BQ/edit?usp=sharing',
   genially: 'https://view.genially.com/6ad6c9e51b6f0e7b4ae9b53b',
   symbaloo: 'https://www.symbaloo.com/home/mix/13eOhRS5c7',
+  pregunta: 'https://docs.google.com/document/d/1JtbBYHHmEq8b0XjlAxic03KbVYPc5VhIx20jXEwWIMs/edit?usp=drivesdk',
   rayyan: 'https://docs.google.com/document/d/19EWW9LL6-Jc4PBumlQOBr_Y_J07Pf1cI/edit?usp=drivesdk&ouid=114444524818905805938&rtpof=true&sd=true'
 };
 var screenStart = null;
+function openLink(url){ var a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer'; document.body.appendChild(a); a.click(); a.remove(); }
 function goScreen(view){ return function(){ screenStart = view; openModal('screen', hots.querySelector('[data-act="monitor"]')); }; }
 function goDrawer(id){ return function(){ toggleDrawer(id); }; }
 var PR = 'Diagrama PRISMA · en el monitor';
@@ -873,6 +889,7 @@ var SEARCH = [
   { t: 'Textos completos evaluados: n=38', d: PR + ' · Elegibilidad', k: 'prisma 38 texto completo', c: '#ffde59', i: '38', go: goScreen('prisma') },
   { t: 'Textos completos excluidos: n=23', d: PR + ' · Elegibilidad', k: 'prisma 23', c: '#ffde59', i: '23', go: goScreen('prisma') },
   { t: 'Estudios incluidos en la revisión: n=32', d: PR + ' · Inclusión', k: 'prisma 32 incluidos', c: '#ff6b6b', i: '32', go: goScreen('prisma') },
+  { t: 'Pregunta de revisión sistemática', d: 'Papel sobre la mesa · Google Docs', k: 'pregunta investigacion pico rsl papel hoja', c: '#fdfcf6', i: '?', go: function(){ openLink(LINKS.pregunta); }, url: LINKS.pregunta },
   { t: 'Investigación educativa I', d: 'Pizarra acrílica · pared izquierda', k: 'pizarra curso asignatura', c: '#fbfcfd', i: 'P', go: function(){ ACTS.board(); } },
   { t: 'IA activada', d: 'CPU · asistente para la revisión sistemática', k: 'inteligencia artificial cpu pc luces', c: '#a07bff', i: 'IA', go: function(){ cycleRGB(); } },
   { t: 'Persianas', d: 'Ventana · subir o bajar', k: 'ventana luz', c: '#dfe3ed', i: '≡', go: function(){ toggleBlinds(); } },
@@ -1153,6 +1170,7 @@ var ACTS = {
   figure: sayHello,
   keys: function(n){ if (modalState.busy || modalState.id) return; typeBurst(); openModal('search', n); },
   mouse: mouseClick,
+  paper: function(){ sfx.pop(); openLink(LINKS.pregunta); },
   board: function(){ sfx.pop(); toast('Pizarra: Investigación educativa I', 2200); }
 };
 svg.addEventListener('click', function(e){
