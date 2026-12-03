@@ -1,0 +1,15 @@
+# Escritorio interactivo: Revisión sistemática
+
+Página web interactiva (un solo archivo, `index.html`) con un escritorio donde cada objeto abre material de la revisión sistemática:
+
+- **Cajones izquierdos:** Bitácora, Bitácora de incluidos y excluidos, Estudios elegidos para la RSL.
+- **Cajones derechos:** Cuestionario de Reflexión, Coincidencias y discrepancias.
+- **Monitor:** ventana con el juego de Genially y el diagrama de flujo PRISMA animado.
+- **Teclado:** buscador de todo el contenido.
+- **CPU:** aviso "IA activada".
+- **Pizarra:** Investigación educativa I.
+
+## Publicar con GitHub Pages
+1. Sube `index.html` a la raíz del repositorio.
+2. En el repositorio: Settings → Pages → Source: *Deploy from a branch* → rama `main`, carpeta `/ (root)`.
+3. La página quedará en `https://<tu-usuario>.github.io/<repositorio>/`.
