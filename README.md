@@ -4,7 +4,7 @@ Página web interactiva (un solo archivo, `index.html`) con un escritorio donde 
 
 - **Cajones izquierdos (Investigación RSL):** Bitácora, Bitácora de incluidos y excluidos, Estudios elegidos para la RSL, Cuestionario de Reflexión, Coincidencias y discrepancias.
 - **Cajones derechos (Tareas investigación):** Ficha 02: Cuestionario.
-- **Monitor:** ventana con el juego de Genially, el diagrama de flujo PRISMA animado y el tablero SYMBALOO.
+- **Monitor:** ventana con el juego de Genially, el diagrama de flujo PRISMA animado, el tablero SYMBALOO y Rayyan.
 - **Teclado:** buscador de todo el contenido.
 - **CPU:** aviso "IA activada".
 - **Pizarra:** Investigación educativa I.
