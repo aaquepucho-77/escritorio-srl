@@ -254,8 +254,9 @@ button{font-family:inherit;color:inherit}
 @media (min-width:980px){.home{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);align-items:center;gap:28px}.home .hero{height:auto;aspect-ratio:900/742}}
 .home h3{margin:0;font-size:20px;font-weight:600}
 .home p{margin:-10px 0 0;font-size:13.5px;color:#5b5f6b}
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
-.tile{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:18px;text-align:left;text-decoration:none;color:inherit;font:inherit;
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.tile .ti{width:38px!important;height:38px!important}
+.tile{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:14px 16px;text-align:left;text-decoration:none;color:inherit;font:inherit;
   background:#fff;border:1px solid #dfe2ea;border-radius:8px;box-shadow:0 1px 2px rgba(0,0,0,.05);cursor:pointer;transition:border-color .15s,box-shadow .15s,transform .15s}
 .tile:hover{border-color:#4a5bff;box-shadow:0 6px 18px rgba(40,50,120,.14);transform:translateY(-2px)}
 .tile .ti{width:44px;height:44px;display:grid;place-items:center;border-radius:10px;color:#fff}
@@ -772,6 +773,7 @@ function prismaSVG(){
 function renderScreen(body){
   var ICO = {
     app: '<svg class="wi" viewBox="0 0 16 16"><rect x="1" y="1" width="6.5" height="6.5" fill="#4a5bff"/><rect x="8.5" y="1" width="6.5" height="6.5" fill="#7ed957"/><rect x="1" y="8.5" width="6.5" height="6.5" fill="#ffde59"/><rect x="8.5" y="8.5" width="6.5" height="6.5" fill="#ff3131"/></svg>',
+    grid: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>',
     game: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12a4 4 0 0 1 4 4v1a4 4 0 0 1-7 2.6L14 15h-4l-1 .6A4 4 0 0 1 2 13v-1a4 4 0 0 1 4-4z"/><path d="M7 11v3M5.5 12.5h3"/><circle cx="16" cy="11.5" r=".6" fill="currentColor"/><circle cx="18" cy="13.5" r=".6" fill="currentColor"/></svg>',
     flow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="5" rx="2"/><rect x="8" y="17" width="8" height="5" rx="2"/><rect x="15" y="9.5" width="7" height="5" rx="2"/><path d="M12 7v10M12 12h3"/></svg>'
   };
@@ -788,9 +790,10 @@ function renderScreen(body){
     wbody.innerHTML = '<div class="home"><img class="hero" alt="" src="' + $('#screenPic').getAttribute('href') + '"><div class="hcol"><h3>Elige una opción</h3><p>Material interactivo de la revisión sistemática.</p><div class="tiles">' +
       '<a class="tile" href="' + GENIALLY + '" target="_blank" rel="noopener noreferrer"><span class="ti" style="background:#7a5cff">' + ICO.game + '</span><b>Juego interactivo</b><small>Juego en Genially sobre la revisión sistemática.</small><span class="go">Abrir en pestaña nueva ↗</span></a>' +
       '<button class="tile" type="button" id="goPrisma"><span class="ti" style="background:#2f9b55">' + ICO.flow + '</span><b>Diagrama de flujo PRISMA</b><small>Proceso de identificación, cribado, elegibilidad e inclusión de estudios.</small><span class="go">Ver diagrama →</span></button>' +
+      '<a class="tile" href="https://www.symbaloo.com/home/mix/13eOhRS5c7" target="_blank" rel="noopener noreferrer"><span class="ti" style="background:#1f8ef1">' + ICO.grid + '</span><b>SYMBALOO</b><small>Tablero de recursos de la revisión sistemática.</small><span class="go">Abrir en pestaña nueva ↗</span></a>' +
       '</div></div></div>';
     wbody.scrollTop = 0;
-    $('.tile', wbody).addEventListener('click', function(){ sfx.pop(); });
+    Array.prototype.forEach.call(wbody.querySelectorAll('a.tile'), function(t){ t.addEventListener('click', function(){ sfx.pop(); }); });
     $('#goPrisma', wbody).addEventListener('click', function(){ sfx.pop(); prisma(); });
   }
   function prisma(){
@@ -817,7 +820,8 @@ var LINKS = {
   estudios: 'https://drive.google.com/drive/folders/1CSCEEod8Kio6pFxvcSdJQvSvbJcPxCd_?usp=drive_link',
   cuest: 'https://drive.google.com/file/d/1zwk4v1MWeQp1a5IfXgACeMNUXo26XtUI/view?usp=sharing',
   coinc: 'https://docs.google.com/document/d/1d0FSetWSh93eJXP5clV75mhl4zsnMYSNkP04jeGI2BQ/edit?usp=sharing',
-  genially: 'https://view.genially.com/6ad6c9e51b6f0e7b4ae9b53b'
+  genially: 'https://view.genially.com/6ad6c9e51b6f0e7b4ae9b53b',
+  symbaloo: 'https://www.symbaloo.com/home/mix/13eOhRS5c7'
 };
 var screenStart = null;
 function goScreen(view){ return function(){ screenStart = view; openModal('screen', hots.querySelector('[data-act="monitor"]')); }; }
@@ -830,6 +834,7 @@ var SEARCH = [
   { t: 'Cuestionario de Reflexión: Revisión Sistemática', d: 'Cajón superior derecho · archivo de Drive', k: 'hoja preguntas reflexion', c: '#fffef9', i: 'C', go: goDrawer('R0'), url: LINKS.cuest },
   { t: 'Coincidencias y discrepancias', d: 'Segundo cajón derecho · documento de Google Docs', k: 'imagen foto analisis comparacion', c: '#e0806a', i: 'D', go: goDrawer('R1'), url: LINKS.coinc },
   { t: 'Juego interactivo (Genially)', d: 'Monitor · ventana Revisión sistemática', k: 'genially juego gamificacion pantalla', c: '#7a5cff', i: 'J', go: goScreen('home'), url: LINKS.genially },
+  { t: 'SYMBALOO', d: 'Monitor · ventana Revisión sistemática', k: 'symbaloo tablero recursos enlaces', c: '#1f8ef1', i: 'S', go: goScreen('home'), url: LINKS.symbaloo },
   { t: 'Diagrama de flujo PRISMA', d: 'Monitor · ventana Revisión sistemática', k: 'prisma flujo identificacion cribado elegibilidad inclusion', c: '#7ed957', i: 'P', go: goScreen('prisma') },
   { t: 'Registros identificados en base de datos: n=100', d: PR + ' · Identificación', k: 'prisma 100', c: '#ffffff', i: '100', go: goScreen('prisma') },
   { t: 'Registros duplicados: n=7', d: PR + ' · Identificación', k: 'prisma 7 duplicados', c: '#c1ff72', i: '7', go: goScreen('prisma') },
