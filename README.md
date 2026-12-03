@@ -2,8 +2,7 @@
 
 Página web interactiva (un solo archivo, `index.html`) con un escritorio donde cada objeto abre material de la revisión sistemática:
 
-- **Cajones izquierdos:** Bitácora, Bitácora de incluidos y excluidos, Estudios elegidos para la RSL.
-- **Cajones derechos:** Cuestionario de Reflexión, Coincidencias y discrepancias.
+- **Cajones izquierdos (Investigación RSL):** Bitácora, Bitácora de incluidos y excluidos, Estudios elegidos para la RSL, Cuestionario de Reflexión, Coincidencias y discrepancias.
 - **Monitor:** ventana con el juego de Genially, el diagrama de flujo PRISMA animado y el tablero SYMBALOO.
 - **Teclado:** buscador de todo el contenido.
 - **CPU:** aviso "IA activada".

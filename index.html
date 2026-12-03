@@ -604,10 +604,10 @@ var CONTENTS = {
   L0: 'Bitácora',
   L1: 'Bitácora de incluidos y excluidos',
   L2: 'Estudios elegidos para la RSL',
-  R0: 'Cuestionario de Reflexión: Revisión Sistemática',
-  R1: 'Coincidencias y discrepancias'
+  L3: 'Cuestionario de Reflexión: Revisión Sistemática',
+  L4: 'Coincidencias y discrepancias'
 };
-function dLabel(id, open){ return CONTENTS[id] ? 'Cajón: ' + CONTENTS[id] : (open ? 'Cajón: cerrar' : 'Cajón: abrir'); }
+function dLabel(id, open){ return id.charAt(0) === 'L' ? 'Investigación RSL' : (open ? 'Cajón: cerrar' : 'Cajón: abrir'); }
 function buildDrawer(u, i){
   var yt = SEAMS[i] + 1.5, yb = SEAMS[i + 1] + 1.5, h = yb - yt, ymid = (yt + yb) / 2;
   var q = [[u.L(yt), yt], [u.R(yt), yt], [u.R(yb), yb], [u.L(yb), yb]];
@@ -845,11 +845,11 @@ function goScreen(view){ return function(){ screenStart = view; openModal('scree
 function goDrawer(id){ return function(){ toggleDrawer(id); }; }
 var PR = 'Diagrama PRISMA · en el monitor';
 var SEARCH = [
-  { t: 'Bitácora', d: 'Cajón superior izquierdo · hoja de cálculo de registro de artículos', k: 'cuaderno excel registro articulos', c: '#5b8bd9', i: 'B', go: goDrawer('L0'), url: LINKS.bitacora },
-  { t: 'Bitácora de incluidos y excluidos', d: 'Segundo cajón izquierdo · hoja de cálculo', k: 'cuaderno excel criterios inclusion exclusion', c: '#2fa58f', i: 'B', go: goDrawer('L1'), url: LINKS.incl },
-  { t: 'Estudios elegidos para la RSL', d: 'Tercer cajón izquierdo · carpeta de Drive', k: 'files carpeta articulos seleccionados revision sistematica literatura pdf', c: '#e2bd63', i: 'F', go: goDrawer('L2'), url: LINKS.estudios },
-  { t: 'Cuestionario de Reflexión: Revisión Sistemática', d: 'Cajón superior derecho · archivo de Drive', k: 'hoja preguntas reflexion', c: '#fffef9', i: 'C', go: goDrawer('R0'), url: LINKS.cuest },
-  { t: 'Coincidencias y discrepancias', d: 'Segundo cajón derecho · documento de Google Docs', k: 'imagen foto analisis comparacion', c: '#e0806a', i: 'D', go: goDrawer('R1'), url: LINKS.coinc },
+  { t: 'Bitácora', d: 'Cajón superior izquierdo · hoja de cálculo de registro de artículos', k: 'cuaderno excel registro articulos investigacion rsl', c: '#5b8bd9', i: 'B', go: goDrawer('L0'), url: LINKS.bitacora },
+  { t: 'Bitácora de incluidos y excluidos', d: 'Segundo cajón izquierdo · hoja de cálculo', k: 'cuaderno excel criterios inclusion exclusion investigacion rsl', c: '#2fa58f', i: 'B', go: goDrawer('L1'), url: LINKS.incl },
+  { t: 'Estudios elegidos para la RSL', d: 'Tercer cajón izquierdo · carpeta de Drive', k: 'files carpeta articulos seleccionados revision sistematica literatura pdf investigacion rsl', c: '#e2bd63', i: 'F', go: goDrawer('L2'), url: LINKS.estudios },
+  { t: 'Cuestionario de Reflexión: Revisión Sistemática', d: 'Cuarto cajón izquierdo · archivo de Drive', k: 'hoja preguntas reflexion investigacion rsl', c: '#fffef9', i: 'C', go: goDrawer('L3'), url: LINKS.cuest },
+  { t: 'Coincidencias y discrepancias', d: 'Quinto cajón izquierdo · documento de Google Docs', k: 'imagen foto analisis comparacion investigacion rsl', c: '#e0806a', i: 'D', go: goDrawer('L4'), url: LINKS.coinc },
   { t: 'Juego interactivo (Genially)', d: 'Monitor · ventana Revisión sistemática', k: 'genially juego gamificacion pantalla', c: '#7a5cff', i: 'J', go: goScreen('home'), url: LINKS.genially },
   { t: 'SYMBALOO', d: 'Monitor · ventana Revisión sistemática', k: 'symbaloo tablero recursos enlaces', c: '#1f8ef1', i: 'S', go: goScreen('home'), url: LINKS.symbaloo },
   { t: 'Diagrama de flujo PRISMA', d: 'Monitor · ventana Revisión sistemática', k: 'prisma flujo identificacion cribado elegibilidad inclusion', c: '#7ed957', i: 'P', go: goScreen('prisma') },
@@ -928,8 +928,8 @@ var MODALS = {
   L0: { title: 'Cajón superior izquierdo', render: renderNotebook },
   L1: { title: 'Segundo cajón izquierdo', render: renderNotebook2 },
   L2: { title: 'Tercer cajón izquierdo', render: renderFiles },
-  R0: { title: 'Cajón superior derecho', render: renderQuestionnaire },
-  R1: { title: 'Segundo cajón derecho', render: renderCoincidencias },
+  L3: { title: 'Cuarto cajón izquierdo', render: renderQuestionnaire },
+  L4: { title: 'Quinto cajón izquierdo', render: renderCoincidencias },
   screen: { title: 'Pantalla del monitor', render: renderScreen },
   search: { title: 'Buscar', render: renderSearch, compact: true, focus: '#sq' }
 };
