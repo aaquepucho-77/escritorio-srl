@@ -170,6 +170,13 @@ button{font-family:inherit;color:inherit}
 .photo img{display:block;flex:1;min-height:0;width:100%;object-fit:cover;object-position:50% 30%;border-radius:2px}
 .photo span{display:block;padding:calc(var(--h)*.03) 0 calc(var(--h)*.035);text-align:center;font-size:calc(var(--h)*.05);font-weight:700;line-height:1.15;color:#1d2b5c}
 
+/* PRISMA a casi toda la pantalla */
+.sheet{transition:opacity .22s,transform .22s,inset .3s ease}
+.modal.wide .sheet{inset:1.5%}
+.modal.wide .mh{padding-top:4px;padding-bottom:4px}
+.modal.wide .win{inset:6px}
+.modal.wide .pwrap{padding:4px}
+
 /* Buscador (teclado) */
 .modal.compact .sheet{inset:auto;top:max(12%,60px);left:50%;width:min(640px,calc(100% - 32px));max-height:min(72%,560px);transform:translate(-50%,10px) scale(.98)}
 .modal.compact.show .sheet{transform:translate(-50%,0)}
@@ -741,7 +748,7 @@ function prismaSVG(){
   ];
   var PH = [[122,'#ffffff','Identificación','#2f2f33'],[416,'#7ed957','Cribado','#2f2f33'],[688,'#ffde59','Elegibilidad','#2f2f33'],[960,'#ff3131','Inclusión','#ffffff']];
   var L = [['M781,318 V405','d'],['M781,365 H1013','r'],['M781,509 V587','d'],['M641,642 H607','l'],['M922,655 H1021','r'],['M781,726 V784','d'],['M967,839 H1120','r'],['M781,923 V1025','d']];
-  var h = '<svg class="prisma" viewBox="0 0 1430 1200" role="img" aria-label="Diagrama de flujo PRISMA: 100 registros identificados, 7 duplicados, 93 únicos, 53 cribados por título y resumen, 17 pendientes, 40 excluidos, 38 textos completos evaluados, 23 excluidos y 32 estudios incluidos">' +
+  var h = '<svg class="prisma" viewBox="32 14 1294 1182" role="img" aria-label="Diagrama de flujo PRISMA: 100 registros identificados, 7 duplicados, 93 únicos, 53 cribados por título y resumen, 17 pendientes, 40 excluidos, 38 textos completos evaluados, 23 excluidos y 32 estudios incluidos">' +
     '<defs><linearGradient id="pg" x1="0" x2="1"><stop offset="0" stop-color="#7ed957"/><stop offset="1" stop-color="#c9e265"/></linearGradient></defs>' +
     '<text class="ttl" x="785" y="72" text-anchor="middle">DIAGRAMA DE FLUJO PRISMA</text>';
   L.forEach(function(l){
@@ -787,6 +794,7 @@ function renderScreen(body){
   var wbody = $('.wbody', body);
   $('.wclose', body).addEventListener('click', closeModal);
   function home(){
+    modalEl.classList.remove('wide');
     wbody.innerHTML = '<div class="home"><img class="hero" alt="" src="' + $('#screenPic').getAttribute('href') + '"><div class="hcol"><h3>Elige una opción</h3><p>Material interactivo de la revisión sistemática.</p><div class="tiles">' +
       '<a class="tile" href="' + GENIALLY + '" target="_blank" rel="noopener noreferrer"><span class="ti" style="background:#7a5cff">' + ICO.game + '</span><b>Juego interactivo</b><small>Juego en Genially sobre la revisión sistemática.</small><span class="go">Abrir en pestaña nueva ↗</span></a>' +
       '<button class="tile" type="button" id="goPrisma"><span class="ti" style="background:#2f9b55">' + ICO.flow + '</span><b>Diagrama de flujo PRISMA</b><small>Proceso de identificación, cribado, elegibilidad e inclusión de estudios.</small><span class="go">Ver diagrama →</span></button>' +
@@ -797,6 +805,7 @@ function renderScreen(body){
     $('#goPrisma', wbody).addEventListener('click', function(){ sfx.pop(); prisma(); });
   }
   function prisma(){
+    modalEl.classList.add('wide');
     wbody.innerHTML = '<div class="ptool"><button type="button" id="pBack">← Volver</button><span>Diagrama de flujo PRISMA</span></div><div class="pwrap">' + prismaSVG() + '</div>';
     wbody.scrollTop = 0;
     $('#pBack', wbody).addEventListener('click', function(){ sfx.pop(); home(); $('#goPrisma', wbody).focus(); });
@@ -939,7 +948,7 @@ function closeModal(after){
     var d = drawers[id];
     if (d) setDrawer(d, false, function(){ modalState.busy = false; if (opener) opener.focus(); });
     else { modalState.busy = false; if (opener) opener.focus(); }
-    modalEl.classList.remove('compact');
+    modalEl.classList.remove('compact'); modalEl.classList.remove('wide');
     if (after) after();
   }, reduce ? 0 : 220);
 }
