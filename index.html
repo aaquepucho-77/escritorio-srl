@@ -600,13 +600,21 @@ var LOAD = {
 };
 
 var drawers = {};
+var CONTENTS = {
+  L0: 'Bitácora',
+  L1: 'Bitácora de incluidos y excluidos',
+  L2: 'Estudios elegidos para la RSL',
+  R0: 'Cuestionario de Reflexión: Revisión Sistemática',
+  R1: 'Coincidencias y discrepancias'
+};
+function dLabel(id, open){ return CONTENTS[id] ? 'Cajón: ' + CONTENTS[id] : (open ? 'Cajón: cerrar' : 'Cajón: abrir'); }
 function buildDrawer(u, i){
   var yt = SEAMS[i] + 1.5, yb = SEAMS[i + 1] + 1.5, h = yb - yt, ymid = (yt + yb) / 2;
   var q = [[u.L(yt), yt], [u.R(yt), yt], [u.R(yb), yb], [u.L(yb), yb]];
   var id = u.key + i;
-  var label = 'Cajón ' + (i + 1) + ' de la cajonera ' + u.name;
+  var label = 'Cajón ' + (i + 1) + ' de la cajonera ' + u.name + (CONTENTS[id] ? ' (' + CONTENTS[id] + ')' : '');
   var d = { id: id, unit: u, q: q, yt: yt, yb: yb, h: h, hb: h * 0.82, K: 1 + 0.72 * h / (ymid + 655), t: 0, open: false };
-  var g = el('g', { class: 'hs drawer', tabindex: '0', role: 'button', 'aria-label': label + ': abrir', 'aria-expanded': 'false', 'data-act': 'drawer', 'data-id': id, 'data-label': 'Cajón: abrir' }, u.layer);
+  var g = el('g', { class: 'hs drawer', tabindex: '0', role: 'button', 'aria-label': label + ': abrir', 'aria-expanded': 'false', 'data-act': 'drawer', 'data-id': id, 'data-label': dLabel(id, false) }, u.layer);
   d.g = g;
   el('polygon', { class: 'hit', points: P(q) }, g);
   d.cav = el('polygon', { points: P(q), fill: 'url(#cavG)', display: 'none', 'pointer-events': 'none' }, g);
@@ -673,7 +681,7 @@ UNITS.forEach(function(u){
 function setDrawer(d, open, done){
   d.open = open;
   d.g.setAttribute('aria-expanded', String(open));
-  d.g.setAttribute('data-label', open ? 'Cajón: cerrar' : 'Cajón: abrir');
+  d.g.setAttribute('data-label', dLabel(d.id, open));
   d.g.setAttribute('aria-label', d.g.getAttribute('aria-label').replace(/: (abrir|cerrar)$/, '') + ': ' + (open ? 'cerrar' : 'abrir'));
   (open ? sfx.drawerOpen : sfx.drawerClose)();
   animate(d, 't', open ? 1 : 0, 460, function(){ renderDrawer(d); }, done);
