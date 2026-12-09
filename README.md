@@ -6,6 +6,8 @@ Página web interactiva (un solo archivo, `index.html`) con un escritorio donde 
 - **Cajones derechos (Tareas investigación):** Ficha 02: Cuestionario.
 - **Monitor:** ventana con el juego de Genially, el diagrama de flujo PRISMA animado, el tablero SYMBALOO y Rayyan.
 - **Papel en la mesa:** Pregunta de revisión sistemática.
+- **Audífonos:** música de piano.
+- **Persiana:** al subirla se ve la imagen del agujero negro.
 - **Teclado:** buscador de todo el contenido.
 - **CPU:** aviso "IA activada".
 - **Pizarra:** Investigación educativa I.
